@@ -15,7 +15,7 @@
 # The seccomp profile is Docker's default plus the clone and unshare calls
 # Chromium's sandbox needs; without it Chromium cannot start its renderers.
 
-FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS builder
+FROM oven/bun:1.4.0 AS builder
 WORKDIR /app
 COPY package.json bun.lock tsconfig.json ./
 COPY apps/web ./apps/web
@@ -28,7 +28,7 @@ RUN mkdir -p /out \
  && bun build src/lib/server/domains/brand-import/browser/reader-server.ts \
       --target=bun --outfile=/out/reader.js
 
-FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS runner
+FROM oven/bun:1.4.0-alpine AS runner
 LABEL org.opencontainers.image.source="https://github.com/QuackbackIO/quackback" \
       org.opencontainers.image.description="Quackback's browser reader: renders a website for Import your brand" \
       org.opencontainers.image.licenses="AGPL-3.0"
